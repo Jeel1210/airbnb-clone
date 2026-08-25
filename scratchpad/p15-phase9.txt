@@ -1,0 +1,627 @@
+FINAL UI FIDELITY + INTERACTION REMEDIATION — CONTINUE FROM CURRENT STATE
+
+The previous remediation pass fixed many issues, but the clone is STILL NOT finished.
+
+IMPORTANT:
+- Do NOT start over.
+- Do NOT redesign the application architecture.
+- Do NOT create new agents or skills.
+- Preserve everything that is already correct.
+- First RUN the current project and inspect http://localhost:3000.
+- Keep the project running at http://localhost:3000 when finished.
+- Work from the current implementation and existing reference measurements.
+- Use the reference screenshots and the existing docs instead of guessing.
+
+Before editing, read:
+- CLAUDE.md
+- docs/reference-notes.md
+- docs/design-system.md
+- docs/design-tokens.json
+- docs/reference/measurements-verified.md
+- docs/reference/hover-states.md
+- docs/reference/photo-tour-measurements.md
+- PROMPT_LOG.md
+
+The newly identified problems below MUST be addressed.
+
+==================================================
+1. RUN THE PROJECT FIRST
+==================================================
+
+Start/verify the development server:
+
+http://localhost:3000
+
+Inspect the current application at 1440×900.
+
+Do not rely on previous reports saying something is complete.
+
+Visually inspect the actual current implementation.
+
+Compare it against the reference section by section.
+
+==================================================
+2. SAVE / SHARE INTERACTION + TOAST
+==================================================
+
+The reference has a visible interaction/feedback animation when clicking Save and Share.
+
+Our clone currently does not reproduce this correctly.
+
+Implement the same visible behaviour.
+
+SAVE:
+- Clicking Save changes the button to the saved state exactly as the reference.
+- Match icon, text, background, border/radius and spacing.
+- Show the same kind of temporary toast/notification feedback that appears in the reference.
+- Match toast position, size, typography, icon, background, shadow, radius and animation.
+- Toast should appear after the click and disappear naturally.
+- Repeated clicks should behave correctly.
+
+SHARE:
+- Clicking Share must reproduce the reference's visible feedback/interaction.
+- If the reference opens a share UI, reproduce it.
+- If it shows a toast/notification, reproduce that exact behaviour.
+- Match animation and timing.
+
+IMPORTANT:
+The click interaction itself must visibly animate.
+
+Do not just change React state instantly.
+
+Use CSS transitions/keyframes where appropriate.
+
+Measure the reference timing/easing if possible rather than inventing arbitrary values.
+
+Add Playwright interaction coverage for these states.
+
+==================================================
+3. SAVE / SHARE BUTTON UI
+==================================================
+
+The provided reference screenshot shows the Save and Share controls near the listing title.
+
+Audit them carefully:
+
+- icon
+- icon size
+- stroke
+- text
+- font
+- weight
+- spacing
+- button dimensions
+- border
+- background
+- radius
+- hover
+- active/click state
+- saved state
+- toast state
+
+The current clone must visually match the reference at rest AND after interaction.
+
+==================================================
+4. PHOTO TOUR HOVER ZOOM — MUST ACTUALLY WORK
+==================================================
+
+The Photo Tour reference has a subtle image zoom animation when hovering over an image.
+
+The clone is still missing this or it is not visibly matching.
+
+Fix it properly.
+
+Requirements:
+- real pointer hover
+- image scales slightly
+- tile/container remains exactly the same dimensions
+- overflow hidden
+- smooth transition
+- correct transform origin
+- correct duration/easing
+- no layout shift
+- no seam at tile boundaries
+- returns to original scale on mouseleave
+
+Do not exaggerate the zoom.
+
+Use the reference to determine the actual behaviour.
+
+Add/repair a Playwright hover test proving that the image transform changes on hover and returns afterward.
+
+==================================================
+5. MORE STAYS NEARBY — PHOTOS AND CARDS
+==================================================
+
+This is still one of the biggest visible problems.
+
+The More Stays Nearby cards do NOT match the reference.
+
+Fix the COMPLETE section.
+
+Especially:
+
+PHOTOS:
+- identify the correct photo for every card
+- inspect ~/Downloads/images
+- map extracted assets to the correct reference cards
+- use the exact local assets when available
+- do not reuse the wrong property/gallery photos
+
+CARD:
+- correct card width
+- correct image height
+- correct image aspect ratio
+- correct crop
+- correct border radius
+- correct heart/save icon
+- correct icon position
+- correct title
+- correct location
+- correct rating
+- correct price
+- correct metadata
+- correct spacing
+- correct typography
+
+CAROUSEL:
+- right arrow must work
+- left arrow must work if present
+- correct movement distance
+- correct visible card count
+- correct boundary behaviour
+- no page horizontal overflow
+- correct arrow appearance and disabled state
+
+Compare the current cards against the reference screenshot rather than assuming the existing implementation is acceptable.
+
+==================================================
+6. GLOBAL ICON / SYMBOL AUDIT
+==================================================
+
+Icons and symbols are still wrong in many places.
+
+Perform a GLOBAL icon audit.
+
+Check every visible icon in:
+
+- header
+- logo area
+- search bar
+- Share
+- Save
+- sub-navigation
+- hero gallery
+- rating/review areas
+- reviews
+- amenities
+- amenities modal
+- calendar
+- location/map
+- host section
+- More Stays Nearby
+- Photo Tour
+- Lightbox
+- buttons
+- arrows
+- toast notifications
+
+For each mismatch:
+REFERENCE → CURRENT → FIX
+
+Pay special attention to:
+
+- stroke width
+- dimensions
+- proportions
+- line caps
+- line joins
+- optical centering
+- disabled colour
+- active colour
+- hover colour
+
+Do NOT replace every icon with a generic icon library equivalent.
+
+If the exact asset exists in ~/Downloads/images, use it.
+
+If it is a vector icon, reproduce it independently while matching the appearance.
+
+Do not copy proprietary reference source code.
+
+==================================================
+7. LOGO / AIRBNB MARK / SEARCH SYMBOLS
+==================================================
+
+The logo area still has missing/wrong symbols.
+
+Audit the header specifically.
+
+The reference contains visual branding/illustration elements that are missing or incorrect in the clone.
+
+Compare:
+
+- Airbnb mark/logo
+- logo positioning
+- search bar illustration
+- search icon
+- spacing around logo
+- header alignment
+
+Do not simply put a text placeholder where the reference has a graphical mark.
+
+If the correct asset exists locally, use it.
+
+If not, implement an independently authored visual approximation as accurately as possible.
+
+==================================================
+8. FONT — GLOBAL TYPOGRAPHY MATCH
+==================================================
+
+The font mismatch is visible in multiple sections.
+
+Audit typography globally.
+
+Check:
+
+- font family
+- font weight
+- font size
+- line height
+- letter spacing
+- text rendering
+- headings
+- body
+- buttons
+- cards
+- modal text
+- navigation
+- calendar
+- toast
+
+The reference uses Airbnb Cereal-like typography.
+
+Do NOT randomly change individual font sizes to compensate for a wrong font.
+
+Use the already documented font decision and measurements.
+
+If Manrope remains the chosen distributable font, make sure it is consistently applied everywhere and no accidental Geist/system font remains anywhere.
+
+Search the entire source tree for inconsistent font declarations.
+
+The goal is consistent, measured typography throughout the clone.
+
+==================================================
+9. "SHOW ALL 50 AMENITIES" BUTTON
+==================================================
+
+The button UI is currently not matching correctly.
+
+Fix:
+
+- width
+- height
+- border
+- border radius
+- border colour
+- text size
+- text weight
+- icon if present
+- padding
+- hover state
+- active state
+- alignment
+
+Then verify clicking it opens the full amenities modal.
+
+The button must look correct BEFORE interaction as well as after interaction.
+
+==================================================
+10. AMENITIES MODAL
+==================================================
+
+Verify the full modal again.
+
+Reference behaviour:
+
+- opens from "Show all 50 amenities"
+- close button
+- correct title
+- category headings
+- correct amenities
+- correct icons
+- unavailable/struck-through amenities
+- separators
+- scrollable content
+- correct width
+- correct padding
+- correct typography
+- correct background
+- correct overlay
+- Escape
+- focus trap
+- focus restoration
+- scroll lock
+
+Do not use placeholder rows.
+
+Use the actual listing amenities already established from the reference.
+
+==================================================
+11. MEET YOUR HOST — INCOMPLETE CONTENT
+==================================================
+
+The current Meet Your Host section is still missing parts of the reference.
+
+Reinspect the reference carefully and compare the COMPLETE section.
+
+Do not only fix the avatar/card.
+
+Check for:
+
+- host profile card
+- Mirashya/Mirayshya Homes branding
+- correct avatar/logo
+- reviews count
+- rating
+- years hosting
+- host title
+- personal information rows
+- co-hosts
+- co-host avatars
+- co-host names
+- host details
+- response rate
+- response time
+- Message host button
+- payment/security notice
+- shield/security icon
+- all surrounding spacing and alignment
+
+The supplied reference screenshot clearly shows a substantial host area.
+
+Our clone must not omit visible parts.
+
+Use exact extracted assets from ~/Downloads/images wherever available.
+
+If a required avatar cannot be confidently identified, inspect the asset folder and ask me rather than using the wrong image.
+
+==================================================
+12. CO-HOSTS
+==================================================
+
+The reference contains a Co-Hosts area with multiple people.
+
+Make sure the clone contains the correct:
+
+- people
+- names
+- avatars
+- ordering
+- avatar sizes
+- avatar shape
+- spacing
+- typography
+
+Use extracted assets where available.
+
+Do not substitute unrelated avatars.
+
+==================================================
+13. HOST DETAILS
+==================================================
+
+Reproduce:
+
+- Host details heading
+- response rate
+- response time
+- Message host button
+- payment/security text
+- shield icon
+
+Match exact layout and spacing.
+
+==================================================
+14. LOCATION SECTION
+==================================================
+
+Reinspect "Where you'll be".
+
+It must not contain a blank placeholder.
+
+Verify:
+
+- map illustration
+- map geometry
+- grid
+- water
+- land
+- marker
+- search button
+- +/− controls
+- rounded container
+- exact-location text
+- neighbourhood highlights
+- Show more
+- Show less
+
+Make it visually match the provided reference.
+
+==================================================
+15. SHOW MORE / SHOW LESS
+==================================================
+
+Verify all Show more / Show less interactions.
+
+At minimum:
+
+- Where you'll be
+- listing description
+
+Each must:
+- open
+- expand correctly
+- collapse correctly
+- animate if reference does
+- preserve correct typography
+- move following content correctly
+
+==================================================
+16. CALENDAR
+==================================================
+
+Verify the reservation/calendar region:
+
+- "5 nights in Candolim"
+- dates
+- October 2026
+- November 2026
+- weekday labels
+- selected range
+- disabled dates
+- arrows
+- navigation
+- spacing
+- typography
+
+Ensure it actually exists in the page and is not missing because of incorrect section composition.
+
+==================================================
+17. ASSET AUDIT
+==================================================
+
+Inspect:
+
+~/Downloads/images
+
+and compare against:
+
+public/images/
+
+Create/verify a mapping for all lower-page assets.
+
+Known important assets include:
+
+- host avatar/logo
+- co-host avatars
+- review avatars
+- More Stays Nearby photos
+- property card photos
+- any logo/illustration assets
+
+If exact assets exist locally, copy/use them.
+
+Do NOT knowingly leave an incorrect asset when the correct one exists.
+
+==================================================
+18. DO NOT DAMAGE EXISTING WORK
+==================================================
+
+Preserve:
+
+- hero gallery
+- 43-photo ordering
+- Photo Tour
+- Lightbox
+- keyboard navigation
+- Escape hierarchy
+- focus handling
+- scroll locking
+- sub-nav threshold
+- accessibility
+- existing visual QA system
+- production architecture
+
+Only modify them when necessary for the fixes above.
+
+==================================================
+19. TESTING
+==================================================
+
+After changes run:
+
+npm run typecheck
+npm run lint
+npm run build
+npm run test:interaction
+
+Also run the existing visual capture/comparison commands.
+
+Add interaction tests where needed for:
+
+- Save click + toast
+- Share click + feedback
+- Photo Tour hover zoom
+- Show more
+- Show less
+- Show all amenities
+- amenities modal
+- calendar navigation
+- More Stays Nearby carousel
+- host interactions if applicable
+
+Use real pointer interaction for hover tests.
+
+==================================================
+20. VISUAL QA
+==================================================
+
+Use exactly:
+
+1440×900
+DPR 1
+light mode
+animations disabled for baseline captures
+
+But for interaction tests, explicitly test animations/hover/click states with animations enabled where required.
+
+Do NOT manipulate pixelmatch thresholds.
+
+Inspect actual diff clusters.
+
+Prioritize fixing obvious visible differences over tiny JPEG/font antialiasing differences.
+
+==================================================
+21. FINAL RUN
+==================================================
+
+When finished:
+
+1. Keep http://localhost:3000 running.
+2. Open/inspect the application.
+3. Verify the major sections manually.
+4. Run all quality gates.
+5. Run interaction tests.
+6. Run visual comparison.
+
+Then report:
+
+- What was fixed
+- Which assets were used
+- Which More Stays Nearby images were mapped
+- Which icons/symbols were corrected
+- Photo Tour hover result
+- Save/Share toast result
+- Amenities result
+- Calendar result
+- Meet Your Host result
+- Font audit result
+- Visual diff numbers
+- Test results
+- Any remaining issues
+
+CRITICAL:
+Do NOT say "complete" if:
+- More Stays Nearby still has wrong photos/cards
+- icons are obviously wrong
+- Photo Tour hover zoom is missing
+- Save/Share feedback is missing
+- Meet Your Host is missing visible content
+- amenities button/modal is broken
+- font is inconsistent
+- major sections are missing
+
+If you cannot identify a specific asset, ASK ME instead of guessing.
+
+Start by running the project and inspecting the CURRENT state.

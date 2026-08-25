@@ -1,0 +1,437 @@
+{
+  "$comment": "Canonical design tokens for the Airbnb-clone take-home. Every leaf carries `value` and `source`. `source` states how the value was obtained from the reference at viewport 1440x900 (stored screenshots effective DPR 1), light appearance. A value that was not measured is the literal string NEEDS_VERIFICATION with a `resolveIn` note — never a guess. See docs/design-system.md for rationale and docs/reference-notes.md for the underlying record.",
+  "$meta": {
+    "reference": "https://airbnb-clone-umber-two.vercel.app",
+    "measurementEnvironment": {
+      "viewport": "1440x900",
+      "browserDevicePixelRatio": 2,
+      "effectiveDprOfStoredScreenshots": 1,
+      "colorScheme": "light"
+    },
+    "status": "populated from Phase 1 verified measurements",
+    "phase": "2",
+    "date": "2026-08-20",
+    "conventions": {
+      "unitlessNumbers": "px unless the value carries an explicit unit or is a ratio",
+      "unresolved": "NEEDS_VERIFICATION",
+      "colorFormat": "rgb() exactly as returned by getComputedStyle — not converted to hex, so tokens stay diffable against the record"
+    }
+  },
+
+  "color": {
+    "background": {
+      "page": {
+        "value": "rgb(255, 255, 255)",
+        "source": "body / header / sub-nav background-color, getComputedStyle",
+        "usage": "page, header, sub-navigation"
+      },
+      "surface": {
+        "value": "rgb(255, 255, 255)",
+        "source": "Photo Tour and Lightbox dialog background-color, getComputedStyle",
+        "usage": "full-screen overlays and elevated controls"
+      }
+    },
+    "text": {
+      "primary": {
+        "value": "rgb(34, 34, 34)",
+        "source": "h1, h2, h3, sub-nav tabs, Share/Save, Lightbox caption and counter — same computed color on all",
+        "usage": "all measured text on the page"
+      },
+      "secondary": {
+        "value": "NEEDS_VERIFICATION",
+        "source": "muted/metadata text (e.g. listing subtitle, review meta) was not read in Phase 1",
+        "resolveIn": "Phase 3 section implementation"
+      }
+    },
+    "border": {
+      "hairline": {
+        "value": "rgb(235, 235, 235)",
+        "source": "header border-bottom and sub-nav border-bottom, getComputedStyle",
+        "usage": "structural 1px separators"
+      },
+      "strong": {
+        "value": "rgb(34, 34, 34)",
+        "source": "\"Show all photos\" border and Lightbox prev/next border (enabled), getComputedStyle",
+        "usage": "outlined controls"
+      },
+      "disabled": {
+        "value": "rgb(204, 204, 204)",
+        "source": "Lightbox prev at photo 1 / next at photo 43, getComputedStyle",
+        "usage": "outlined controls in the disabled state"
+      }
+    },
+    "control": {
+      "solid": {
+        "value": "rgb(255, 255, 255)",
+        "source": "Lightbox prev/next background-color, getComputedStyle",
+        "usage": "circular controls that sit over imagery"
+      },
+      "ghost": {
+        "value": "rgba(0, 0, 0, 0)",
+        "source": "Lightbox close and grid buttons background-color, getComputedStyle",
+        "usage": "circular controls that sit over the white overlay"
+      }
+    },
+    "overlay": {
+      "photoTour": {
+        "value": "rgb(255, 255, 255)",
+        "source": "Photo Tour dialog background-color, getComputedStyle",
+        "note": "opaque, not a scrim"
+      },
+      "lightbox": {
+        "value": "rgb(255, 255, 255)",
+        "source": "Lightbox dialog background-color (getComputedStyle) cross-checked against pixel (60,450) in 05/06/07-lightbox baselines",
+        "note": "OPAQUE WHITE. The reference Lightbox is not a dark scrim. Highest-risk assumption in the clone; verified twice."
+      }
+    },
+    "focus": {
+      "ring": {
+        "value": "rgb(34, 34, 34)",
+        "source": "outline-color under real keyboard focus (:focus-visible), getComputedStyle"
+      }
+    }
+  },
+
+  "typography": {
+    "fontFamily": {
+      "reference": {
+        "value": "\"Airbnb Cereal VF\", Circular, -apple-system, \"system-ui\", \"system-ui\", Roboto, \"Helvetica Neue\", sans-serif",
+        "source": "font-family computed on the reference h1; the duplicated \"system-ui\" entry is reproduced as measured",
+        "note": "This is the REFERENCE stack, recorded for fidelity comparison. It is not what the clone ships."
+      },
+      "implementation": {
+        "value": "\"Airbnb Cereal VF\", Manrope, -apple-system, system-ui, \"Helvetica Neue\", Arial, sans-serif",
+        "source": "project decision, docs/design-system.md §3 — Cereal named first so it is used where locally installed, but never bundled; Manrope (SIL OFL 1.1) is the shipped substitute",
+        "note": "See design-system.md for the measured advance-width delta of -0.94%."
+      },
+      "referenceFontFile": {
+        "value": "/assets/fonts/AirbnbCerealVF.woff2 (67,812 bytes, variable, weight range 200-900)",
+        "source": "reference network + document.fonts; confirmed rendering by canvas advance-width probe",
+        "note": "NOT redistributed. Recorded for identification only."
+      }
+    },
+    "style": {
+      "title": {
+        "fontSize": 26, "fontWeight": 500, "lineHeight": 30, "letterSpacing": "normal",
+        "color": "rgb(34, 34, 34)",
+        "source": "listing h1, getComputedStyle",
+        "usage": "property title (h1)"
+      },
+      "heading": {
+        "fontSize": 22, "fontWeight": 500, "lineHeight": 26, "letterSpacing": "normal",
+        "color": "rgb(34, 34, 34)",
+        "source": "listing h2 elements, getComputedStyle",
+        "usage": "section headings"
+      },
+      "subheading": {
+        "fontSize": 18, "fontWeight": 500, "lineHeight": 25.74, "letterSpacing": "normal",
+        "color": "rgb(34, 34, 34)",
+        "source": "h3 inside overlays, getComputedStyle",
+        "usage": "sub-headings within Photo Tour / modals"
+      },
+      "caption": {
+        "fontSize": 16, "fontWeight": 500, "lineHeight": 22.88, "letterSpacing": "normal",
+        "color": "rgb(34, 34, 34)",
+        "source": "Lightbox caption (category name), getComputedStyle",
+        "usage": "Lightbox caption"
+      },
+      "body": {
+        "fontSize": 14, "fontWeight": 400, "lineHeight": 20.02, "letterSpacing": "normal",
+        "color": "rgb(34, 34, 34)",
+        "source": "Lightbox counter (\"N of 43\"), getComputedStyle",
+        "usage": "body copy and counters"
+      },
+      "nav": {
+        "fontSize": 14, "fontWeight": 500, "lineHeight": "NEEDS_VERIFICATION",
+        "color": "rgb(34, 34, 34)",
+        "source": "sub-navigation tabs, getComputedStyle",
+        "usage": "sub-navigation tabs",
+        "resolveIn": "Phase 3 sub-nav implementation"
+      },
+      "action": {
+        "fontSize": 14, "fontWeight": 500, "lineHeight": "NEEDS_VERIFICATION",
+        "color": "rgb(34, 34, 34)",
+        "source": "Share and Save controls in the title row, getComputedStyle",
+        "usage": "text buttons in the title row",
+        "resolveIn": "Phase 3 title-row implementation"
+      },
+      "buttonSmall": {
+        "fontSize": 12, "fontWeight": 500, "lineHeight": "NEEDS_VERIFICATION",
+        "color": "rgb(34, 34, 34)",
+        "source": "\"Show all photos\" button, getComputedStyle",
+        "usage": "the gallery overlay button",
+        "resolveIn": "Phase 3 gallery implementation"
+      },
+      "price": {
+        "fontSize": "NEEDS_VERIFICATION", "fontWeight": "NEEDS_VERIFICATION",
+        "lineHeight": "NEEDS_VERIFICATION",
+        "source": "price strings were read as TEXT only (\"₹28,499\", \"for 5 nights\", \"₹28,499 for 5 nights\" in the sub-nav); their type was not measured",
+        "resolveIn": "Phase 3 reservation-card implementation"
+      },
+      "metadata": {
+        "fontSize": "NEEDS_VERIFICATION", "fontWeight": "NEEDS_VERIFICATION",
+        "lineHeight": "NEEDS_VERIFICATION",
+        "source": "below-the-fold metadata type was deliberately out of scope in Phase 1",
+        "resolveIn": "Phase 3 section implementation"
+      }
+    }
+  },
+
+  "spacing": {
+    "1": { "value": 4, "source": "derived scale step; not directly observed", "note": "scale filler — do not use unless a measurement lands on it" },
+    "2": { "value": 8, "source": "hero gallery grid gap (VERIFIED, sums exactly: 560+8+272+8+272=1120)" },
+    "3": { "value": 12, "source": "hero gallery border-radius (VERIFIED)" },
+    "4": { "value": 16, "source": "Lightbox close/grid button inset from the viewport edge (VERIFIED: [16,16] and [1376,16])" },
+    "5": { "value": 18, "source": "title row padding-bottom (VERIFIED: padding 32px 0 18px)" },
+    "6": { "value": 20, "source": "Lightbox prev/next inset from the viewport edge (VERIFIED: x=20 and x=1380)" },
+    "7": { "value": 22, "source": "sub-nav tab padding-block (VERIFIED: padding 22px 8px)" },
+    "8": { "value": 24, "source": "Photo Tour header control inset (VERIFIED: back button [24,24,40,40])" },
+    "9": { "value": 32, "source": "title row padding-top (VERIFIED)" },
+    "10": { "value": 48, "source": "gap between gallery bottom (y 667) and the next block (y 715) (VERIFIED)" },
+    "11": { "value": 80, "source": "page container horizontal padding (VERIFIED: max-width 1280, padding 0 80px)" },
+    "12": { "value": 88, "source": "Lightbox image-area vertical inset, top and bottom; also the Photo Tour header height (VERIFIED)" },
+    "13": { "value": 96, "source": "two-column gutter (VERIFIED: 652 + 96 + 372 = 1120)" },
+    "14": { "value": 100, "source": "reservation card sticky top offset (VERIFIED)" },
+    "componentPadding": {
+      "subNavTab": { "value": "22px 8px", "source": "sub-nav tab padding, getComputedStyle" },
+      "titleRowAction": { "value": "8px 10px", "source": "Share / Save padding, getComputedStyle" },
+      "showAllPhotos": { "value": "7px 15px", "source": "\"Show all photos\" padding, getComputedStyle" },
+      "lightboxControl": { "value": "1px 6px", "source": "Lightbox control padding, getComputedStyle" },
+      "pageContainer": { "value": "0 80px", "source": "page container padding, getComputedStyle" },
+      "titleRow": { "value": "32px 0 18px", "source": "title row section padding, getComputedStyle" }
+    }
+  },
+
+  "dimension": {
+    "viewport": { "value": "1440x900", "source": "fixed measurement environment" },
+    "documentScrollHeight": { "value": 6258, "source": "document.documentElement.scrollHeight at 1440x900" },
+    "containerMaxWidth": { "value": 1280, "source": "page container max-width, getComputedStyle" },
+    "contentWidth": { "value": 1120, "source": "1280 - 2*80; every section measured 1120 wide, x = 160..1280" },
+    "contentInlineStart": { "value": 160, "source": "getBoundingClientRect().x of every content section" },
+    "headerHeight": { "value": 89, "source": "header getBoundingClientRect height; <main> starts at y=89" },
+    "headerInlinePadding": { "value": 80, "source": "header padding 0 80px — header content spans x=80..1360, WIDER than the 1120 content column" },
+    "subNavHeight": { "value": 67, "source": "sub-nav getBoundingClientRect height" },
+    "gallery": {
+      "box": { "value": "1120x494", "source": "hero gallery getBoundingClientRect [160,173,1120,494]" },
+      "largeCell": { "value": "560x494", "source": "grid-template-columns 560px 272px 272px; large cell spans both rows" },
+      "smallCell": { "value": "272x243", "source": "grid-template-rows 243px 243px" },
+      "gap": { "value": 8, "source": "grid gap, getComputedStyle" },
+      "columns": { "value": "560px 272px 272px", "source": "grid-template-columns, getComputedStyle" },
+      "rows": { "value": "243px 243px", "source": "grid-template-rows, getComputedStyle" }
+    },
+    "showAllPhotosButton": { "value": "143.3x32", "source": "getBoundingClientRect [1112.7,611,143.3,32]" },
+    "shareButton": { "value": "81.1x34", "source": "getBoundingClientRect [1121.9,121,81.1,34]" },
+    "saveButton": { "value": "75x34", "source": "getBoundingClientRect [1205,121,75,34]" },
+    "listingColumnWidth": { "value": 652, "source": "left column of the two-column block, x=160" },
+    "reservationCard": { "value": "372x508.1", "source": "getBoundingClientRect [908,100,372,508.1]; position sticky, top 100px" },
+    "lightbox": {
+      "imageArea": { "value": "1440x724", "source": "viewport width x (900 - 2*88)" },
+      "imageBox4x3": { "value": "965.3x724", "source": "Lightbox img getBoundingClientRect [237.3,88,965.3,724] for a 1440x1080 source" },
+      "imageMaxWidth": { "value": "min(1100px, 100%)", "source": "max-width, getComputedStyle" },
+      "imageMaxHeight": { "value": "100%", "source": "max-height, getComputedStyle" },
+      "imageObjectFit": { "value": "contain", "source": "object-fit, getComputedStyle" },
+      "imageBoxNon4x3": { "value": "NEEDS_VERIFICATION", "source": "the two 1440x808 assets (indices 25, 29) were not opened in the Lightbox", "resolveIn": "Phase 4 visual QA" }
+    },
+    "control": {
+      "size": { "value": 40, "source": "all four Lightbox controls and all three Photo Tour header controls measure 40x40" },
+      "iconSize": { "value": 18, "source": "Lightbox control icon getBoundingClientRect 18x18" }
+    },
+    "photoTour": {
+      "headerHeight": { "value": 88, "source": "scrollable region starts at y=88" },
+      "scrollHeight": { "value": 7510, "source": "Photo Tour scroll container scrollHeight" },
+      "railThumb": { "value": "111.5x131.2", "source": "category rail button getBoundingClientRect; image within it ~111.5x105.2" },
+      "railThumbPitch": { "value": 123.5, "source": "horizontal spacing between rail buttons, first at x=232, y=88" }
+    },
+    "asset": {
+      "natural": { "value": "1440x1080", "source": "img.naturalWidth/naturalHeight on decoded photos — 4:3" },
+      "naturalWide": { "value": "1440x808", "source": "indices 25 and 29 only — ratio 1.782" }
+    }
+  },
+
+  "border": {
+    "width": {
+      "hairline": { "value": 1, "source": "header/sub-nav border-bottom and all outlined controls" }
+    },
+    "radius": {
+      "none": { "value": 0, "source": "hero gallery images have border-radius 0; the rounding comes from the container's overflow:hidden. Lightbox image border-radius 0." },
+      "control": { "value": 8, "source": "\"Show all photos\", Share and Save border-radius, getComputedStyle" },
+      "gallery": { "value": 12, "source": "hero gallery container border-radius, getComputedStyle" },
+      "circle": { "value": "50%", "source": "Lightbox and Photo Tour circular controls border-radius, getComputedStyle" }
+    }
+  },
+
+  "shadow": {
+    "showAllPhotos": {
+      "value": "rgba(0, 0, 0, 0.15) 0px 2px 8px 0px",
+      "source": "\"Show all photos\" box-shadow, getComputedStyle",
+      "note": "THE ONLY SHADOW OBSERVED ANYWHERE IN PHASE 1. The sub-navigation explicitly computes box-shadow: none. Do not add others."
+    },
+    "subNav": {
+      "value": "none",
+      "source": "sub-nav box-shadow, getComputedStyle — recorded as an explicit negative so it is not 'improved' later"
+    }
+  },
+
+  "motion": {
+    "duration": {
+      "fast": { "value": "0.08s", "source": "control transform transition" },
+      "control": { "value": "0.16s", "source": "control background transition" },
+      "overlay": { "value": "0.25s", "source": "Lightbox opacity transition and sub-nav transform/opacity transition" },
+      "instant": { "value": "0s", "source": "Lightbox image transition-duration — photo changes do NOT cross-fade" }
+    },
+    "easing": {
+      "default": { "value": "ease", "source": "Lightbox opacity and control transitions, getComputedStyle" }
+    },
+    "transition": {
+      "overlayFade": { "value": "opacity 0.25s ease", "source": "Lightbox open/close; transform is none — no scale or slide" },
+      "subNav": { "value": "transform 0.25s, opacity 0.25s", "source": "sub-nav transition-property/duration, getComputedStyle" },
+      "control": { "value": "background 0.16s ease, transform 0.08s ease", "source": "Lightbox control transition, getComputedStyle" },
+      "photoChange": { "value": "none (0s)", "source": "Lightbox image transition-duration 0s" },
+      "photoTourOpenClose": { "value": "NEEDS_VERIFICATION", "source": "not measured in Phase 1", "resolveIn": "Phase 3 Photo Tour implementation" }
+    },
+    "transform": {
+      "subNavHidden": { "value": "translateY(-67px)", "source": "sub-nav hidden state, getComputedStyle" },
+      "subNavShown": { "value": "translateY(0)", "source": "sub-nav shown state, getComputedStyle" },
+      "lightboxArrowRest": { "value": "translateY(-20px)", "source": "Lightbox prev/next resting transform, getComputedStyle" }
+    },
+    "scrollBehavior": {
+      "value": "smooth",
+      "source": "<html> scroll-behavior, getComputedStyle",
+      "note": "Forced to auto during capture only. Any scroll-position probe must use behavior:'instant' or it reads a stale value."
+    },
+    "subNavThreshold": {
+      "value": 628,
+      "source": "binary-probed scrollY: hidden at <=627, shown at >=628",
+      "usage": "scroll offset at which the sub-navigation animates in"
+    }
+  },
+
+  "opacity": {
+    "disabled": { "value": 0.28, "source": "Lightbox prev at photo 1 / next at photo 43, getComputedStyle" },
+    "overlayHidden": { "value": 0, "source": "Lightbox closed state — stays mounted with opacity 0 and visibility hidden" },
+    "overlayShown": { "value": 1, "source": "Lightbox open state" }
+  },
+
+  "zIndex": {
+    "subNav": { "value": 45, "source": "sub-nav z-index, getComputedStyle" },
+    "header": { "value": 50, "source": "header z-index, getComputedStyle" },
+    "photoTour": { "value": 120, "source": "Photo Tour dialog z-index, getComputedStyle" },
+    "lightbox": { "value": 140, "source": "Lightbox dialog z-index, getComputedStyle" }
+  },
+
+  "focus": {
+    "outlineWidth": { "value": 2, "source": "outline-width under real keyboard focus, getComputedStyle" },
+    "outlineStyle": { "value": "solid", "source": "outline-style under real keyboard focus" },
+    "outlineColor": { "value": "rgb(34, 34, 34)", "source": "outline-color under real keyboard focus" },
+    "outlineOffset": { "value": 2, "source": "outline-offset, getComputedStyle" },
+    "trigger": { "value": ":focus-visible", "source": "programmatic .focus() paints no ring (outline-style: none); only real keyboard focus does" }
+  },
+
+  "state": {
+    "hover": {
+      "value": "NEEDS_VERIFICATION",
+      "source": "synthetic pointer events do not trigger CSS :hover — element.matches(':hover') returned false while hovering, so no hover value was recorded for ANY element",
+      "appliesTo": ["header controls", "Share", "Save", "gallery cells", "Show all photos", "Photo Tour controls", "Lightbox controls", "reservation controls"],
+      "resolveIn": "Phase 4 visual QA with a real cursor / capture mechanism"
+    }
+  },
+
+  "layout": {
+    "sectionStack": {
+      "source": "getBoundingClientRect in document coordinates at 1440x900",
+      "note": "y and height in px; every section is 1120 wide at x=160",
+      "sections": [
+        { "name": "Title row",                     "y": 89,   "height": 84 },
+        { "name": "Hero gallery",                  "y": 173,  "height": 494 },
+        { "name": "Overview + reservation (2 col)","y": 715,  "height": 2016 },
+        { "name": "Reviews",                       "y": 2732, "height": 1349 },
+        { "name": "Where you'll be (map)",         "y": 4081, "height": 851 },
+        { "name": "Meet your host",                "y": 4932, "height": 562 },
+        { "name": "Things to know",                "y": 5494, "height": 333 },
+        { "name": "More stays nearby",             "y": 5827, "height": 432 }
+      ]
+    },
+    "twoColumn": {
+      "left": { "value": 652, "source": "left column width, x=160" },
+      "gutter": { "value": 96, "source": "652 + 96 + 372 = 1120" },
+      "right": { "value": 372, "source": "<aside> width, x=908" }
+    },
+    "headings": {
+      "source": "document-coordinate y of each heading element",
+      "items": [
+        { "text": "Romantic Jacuzzi 1BHK Candolim | Mirashya UG10", "level": "h1", "y": 121 },
+        { "text": "Entire serviced apartment in Candolim, India",   "level": "h2", "y": 715 },
+        { "text": "Where you'll sleep",                             "level": "h2", "y": 1506 },
+        { "text": "What this place offers",                         "level": "h2", "y": 1891 },
+        { "text": "Where you'll be",                                "level": "h2", "y": 4130 },
+        { "text": "Meet your host",                                 "level": "h2", "y": 4981 },
+        { "text": "Things to know",                                 "level": "h2", "y": 5543 },
+        { "text": "More stays nearby",                              "level": "h2", "y": 5879 }
+      ],
+      "note": "The Reviews section has NO h2 — it leads with the rating 4.95 and a 'Guest favourite' badge."
+    },
+    "responsiveScope": {
+      "value": "desktop only, 1440x900",
+      "source": "assignment scope — no breakpoints are in scope and none were measured"
+    }
+  },
+
+  "content": {
+    "photoCount": { "value": 43, "source": "unique image sources in the Photo Tour, counted two independent ways" },
+    "categories": {
+      "source": "Photo Tour category rail + section grouping; counts sum to 43",
+      "note": "Photo Tour order IS Lightbox order. Index = position in that order.",
+      "items": [
+        { "name": "Living room 1",     "count": 3,  "indices": "1-3" },
+        { "name": "Living room 2",     "count": 7,  "indices": "4-10" },
+        { "name": "Full kitchen",      "count": 2,  "indices": "11-12" },
+        { "name": "Bedroom",           "count": 6,  "indices": "13-18" },
+        { "name": "Full bathroom",     "count": 1,  "indices": "19" },
+        { "name": "Gym",               "count": 5,  "indices": "20-24" },
+        { "name": "Exterior",          "count": 6,  "indices": "25-30" },
+        { "name": "Pool",              "count": 3,  "indices": "31-33" },
+        { "name": "Additional photos", "count": 10, "indices": "34-43" }
+      ]
+    },
+    "heroOrder": {
+      "value": [7, 4, 5, 13, 29],
+      "source": "hero cell image src matched against the Photo Tour index",
+      "note": "Order is [large-left, top-middle, top-right, bottom-middle, bottom-right]. The hero order DIFFERS from the Photo Tour order — do not assume the hero shows photos 1-5."
+    },
+    "lightboxCounterFormat": {
+      "value": "{n} of 43",
+      "source": "rendered text at photos 1, 22 and 43: \"1 of 43\", \"22 of 43\", \"43 of 43\""
+    },
+    "lightboxCaption": {
+      "value": "the category name of the current photo",
+      "source": "rendered text: \"Living room 1\" at photo 1, \"Gym\" at 22, \"Additional photos\" at 43 — NOT a per-photo title"
+    },
+    "assetPathPattern": {
+      "value": "/assets/images/<uuid>.jpeg",
+      "source": "image src on the reference; the full 43-uuid inventory lives in docs/reference/measurements-verified.md"
+    }
+  },
+
+  "behavior": {
+    "lightboxKeyboard": {
+      "value": { "ArrowLeft": "previous, clamped at photo 1", "ArrowRight": "next, clamped at photo 43", "Escape": "close one level" },
+      "source": "tested with real key events at photos 1, 22 and 43",
+      "note": "NO WRAPAROUND at either end."
+    },
+    "overlayStack": {
+      "value": "hero cell -> Photo Tour -> Lightbox; Escape unwinds one level at a time",
+      "source": "tested interaction",
+      "note": "A hero cell opens the PHOTO TOUR, not the Lightbox. The Lightbox opens from a Photo Tour photo."
+    },
+    "focusManagement": {
+      "value": "reference does NOT move focus into the dialog, does NOT trap focus, and does NOT restore focus on close",
+      "source": "tested with real Tab presses after ruling out a harness iframe artifact",
+      "note": "DEFECT IN THE REFERENCE. The clone should implement correct dialog focus management; see design-system.md §14."
+    },
+    "scrollLock": {
+      "value": "reference sets body{overflow:hidden} but the page still scrolls (0 -> 500) because <html> is the scrolling element",
+      "source": "tested with a real wheel event over the open Lightbox",
+      "note": "DEFECT IN THE REFERENCE. The clone should lock scroll properly."
+    }
+  }
+}

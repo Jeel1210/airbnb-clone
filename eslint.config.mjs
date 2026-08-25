@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // One-off measurement probes, not application or test source. They are
+    // written to answer a single question and kept only as evidence of how a
+    // documented value was derived, so they are not held to the app's rules.
+    "scratchpad/**",
   ]),
 ]);
 

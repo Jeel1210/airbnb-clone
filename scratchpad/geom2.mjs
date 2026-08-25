@@ -1,0 +1,26 @@
+import { chromium } from '@playwright/test';
+const b = await chromium.launch();
+const p = await b.newPage({ viewport:{width:1440,height:900}, deviceScaleFactor:1, colorScheme:'light' });
+await p.goto('http://localhost:3000', { waitUntil:'networkidle' });
+const out = await p.evaluate(() => {
+  const all=[...document.querySelectorAll('*')]; const t=e=>e.textContent.trim();
+  const o=[]; const R=(l,e)=>{ if(!e){o.push(l+' NOT_FOUND');return;} const r=e.getBoundingClientRect();
+    o.push(`${l} top=${(r.top+scrollY).toFixed(1)} h=${r.height.toFixed(1)}`); };
+  const hl=all.find(e=>e.tagName==='DIV'&&t(e).startsWith('Outdoor entertainment')&&e.children.length===2);
+  R('HL_ROW1',hl); R('HL_WRAP',hl&&hl.parentElement);
+  const pp=all.find(e=>e.tagName==='P'&&e.textContent.includes('Plan Your Relaxing'));
+  R('DESC_P',pp); R('DESC_BLOCK',pp&&pp.parentElement);
+  R('SHOW_MORE',all.find(e=>e.tagName==='BUTTON'&&t(e)==='Show more'));
+  const sl=all.find(e=>/^H[1-6]$/.test(e.tagName)&&t(e).startsWith("Where you'll sleep"));
+  R('SLEEP_H',sl); R('SLEEP_SECTION',sl&&sl.parentElement);
+  R('SLEEP_GRID',sl&&[...sl.parentElement.children].find(c=>c!==sl));
+  const am=all.find(e=>/^H[1-6]$/.test(e.tagName)&&t(e).startsWith('What this place offers'));
+  R('AMEN_H',am); R('AMEN_SECTION',am&&am.parentElement);
+  R('HOST_SECTION',(all.find(e=>/^H[1-6]$/.test(e.tagName)&&t(e).startsWith('Meet your host'))||{}).parentElement);
+  R('TTK_SECTION',(all.find(e=>/^H[1-6]$/.test(e.tagName)&&t(e).startsWith('Things to know'))||{}).parentElement);
+  R('NEARBY_H',all.find(e=>/^H[1-6]$/.test(e.tagName)&&t(e).startsWith('More stays nearby')));
+  o.push('scrollHeight='+document.documentElement.scrollHeight);
+  return o.join('\n');
+});
+console.log(out);
+await b.close();

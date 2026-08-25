@@ -1,0 +1,10 @@
+import { chromium } from '@playwright/test';
+const b = await chromium.launch({headless:false});
+const p = await b.newPage({ viewport:{width:1440,height:900}, deviceScaleFactor:1, colorScheme:'light' });
+p.on('console', m => console.log('[console]', m.type(), m.text().slice(0,200)));
+p.on('pageerror', e => console.log('[pageerror]', String(e).slice(0,300)));
+const r = await p.goto('https://airbnb-clone-umber-two.vercel.app/', { waitUntil:'domcontentloaded', timeout:60000 });
+console.log('status', r.status());
+await p.waitForTimeout(6000);
+console.log(await p.evaluate(()=>`bodyLen=${document.body.innerHTML.length} docH=${document.documentElement.scrollHeight} text=${document.body.innerText.slice(0,300).replace(/\n/g,' | ')}`));
+await b.close();

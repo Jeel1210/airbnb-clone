@@ -1,26 +1,260 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------------------------------------------------------------------------
+   Design tokens — transcribed from docs/design-system.md §19.
+   Values marked (P3) were newly measured in Phase 3; the scratchpad note that
+   pass wrote was never committed, so docs/design-system.md is their record.
+   Nothing here is invented; every value came from getComputedStyle on the
+   reference at 1440x900 / DPR 1, or (for the P5 hover fills) from sampling the
+   reference's rendered pixels under a real cursor.
+   --------------------------------------------------------------------------- */
+@theme {
+  --color-bg-page:          rgb(255, 255, 255);
+  --color-bg-surface:       rgb(255, 255, 255);
+  --color-text-primary:     rgb(34, 34, 34);
+  --color-text-secondary:   rgb(113, 113, 113);   /* (P3) resolved */
+  --color-border-hairline:  rgb(235, 235, 235);
+  --color-border-strong:    rgb(34, 34, 34);
+  --color-border-disabled:  rgb(204, 204, 204);
+  --color-control-solid:    rgb(255, 255, 255);
+  --color-focus-ring:       rgb(34, 34, 34);
+
+  /* (P3) newly measured surfaces */
+  --color-border-card:      rgb(221, 221, 221);
+  /* (P5) review topic-chip outline, sampled from the 03 baseline chip rail
+     (border rows y 374/375 and 421/422) — distinct from the 235 hairline. */
+  --color-border-chip:      rgb(238, 238, 238);
+  --color-border-field:     rgb(176, 176, 176);
+  --color-border-soft:      rgba(0, 0, 0, 0.08);
+  --color-bg-muted:         rgb(247, 247, 247);
+  --color-bg-control:       rgb(242, 242, 242);
+  /* (P5) hover fill of the already-filled header controls — see the hover
+     block below for how every value in that table was obtained. */
+  --color-bg-control-hover: rgb(235, 235, 235);
+  --color-brand:            rgb(255, 56, 92);
+
+  --font-sans: "Airbnb Cereal VF", var(--font-manrope), -apple-system, system-ui,
+               "Helvetica Neue", Arial, sans-serif;
+
+  --text-title:      26px;  --text-title--line-height:      30px;
+  --text-heading:    22px;  --text-heading--line-height:    26px;
+  --text-subheading: 18px;  --text-subheading--line-height: 25.74px;
+  --text-caption:    16px;  --text-caption--line-height:    22.88px;
+  --text-body:       14px;  --text-body--line-height:       20.02px;
+  --text-button-sm:  12px;
+
+  /* (P3) newly measured type steps */
+  --text-price:      22px;  --text-price--line-height:      31.46px;
+  --text-price-unit: 15px;  --text-price-unit--line-height: 21.45px;
+  --text-badge:      15px;  --text-badge--line-height:      17.25px;
+  --text-meta:       13px;  --text-meta--line-height:       18.59px;
+  --text-subnav:     13px;  --text-subnav--line-height:     15.6px;
+  --text-note:       14px;  --text-note--line-height:       18.2px;
+  --text-field:      10px;  --text-field--line-height:      14.3px;
+
+  --spacing-2: 8px;   --spacing-3: 12px;  --spacing-4: 16px;  --spacing-5: 18px;
+  --spacing-6: 20px;  --spacing-7: 22px;  --spacing-8: 24px;  --spacing-9: 32px;
+  --spacing-10: 48px; --spacing-11: 80px; --spacing-12: 88px; --spacing-13: 96px;
+  --spacing-14: 100px;
+
+  --radius-control: 8px;
+  --radius-gallery: 12px;
+
+  --shadow-button: 0 2px 8px 0 rgba(0, 0, 0, 0.15);
+  /* (P3) newly measured */
+  --shadow-card:   0 6px 16px 0 rgba(0, 0, 0, 0.12);
+  --shadow-pill:   0 1px 4px 0 rgba(0, 0, 0, 0.08);
+
+  --ease-default: ease;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Reference computes `scroll-behavior: smooth` on <html> — VERIFIED. */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+/* Focus ring — VERIFIED: outline 2px solid rgb(34,34,34), offset 2px,
+   :focus-visible only (docs/design-system.md §14). */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* The review topic-chip rail is one non-wrapping row clipped by the 1120px
+   content column (VERIFIED: the eighth chip is cut at x 1280 in the 03
+   baseline). It stays scrollable so no chip becomes unreachable, but the
+   reference shows no scrollbar track, so ours is hidden. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Hover states — Phase 5, docs/reference/hover-states.md.
+
+   Every fill below was VERIFIED on the reference by moving the REAL cursor
+   over the control (CDP mouse input, not a synthetic pointer event), waiting
+   for the transition to settle, capturing the region, and sampling the
+   rendered pixels either side. Nothing here is inferred from one control and
+   applied to another: each row of that table was measured on its own element.
+
+   Hover has to be expressed here rather than inline because an inline
+   `background` declaration outranks every stylesheet rule, so the resting fill
+   has to live in CSS too for :hover to be able to replace it.
+
+   Controls VERIFIED to have NO hover response of their own, and so deliberately
+   absent: Reserve, the "Terms apply" inline link, and the "Show all photos"
+   pill. On the reference the gallery cell *behind* that pill darkens while the
+   pill is hovered, i.e. the pill sits inside the cell's hover target; ours
+   cannot, because the cell is itself a <button> and nesting one button inside
+   another is invalid and would cost the pill its own accessible control.
+   OBSERVED, deliberately not reproduced — see docs/reference/hover-states.md.
+   --------------------------------------------------------------------------- */
+
+/* The 40x40 circular control. Each VERIFIED resting fill has its own VERIFIED
+   hover fill, so the mapping is exactly the existing variant axis:
+     ghost  rgba(0,0,0,0)   -> rgb(242,242,242)   Photo Tour header, Lightbox grid/close
+     muted  rgb(242,242,242) -> rgb(235,235,235)  header globe/menu
+     solid  rgb(255,255,255) -> rgb(247,247,247)  Lightbox previous/next
+   The transition is the one already VERIFIED on this control in Phase 1. */
+[data-icon-button="ghost"] { background: rgba(0, 0, 0, 0); }
+[data-icon-button="muted"] { background: var(--color-bg-control); }
+[data-icon-button="solid"] { background: var(--color-control-solid); }
+[data-icon-button="ghost"]:hover:not(:disabled) { background: var(--color-bg-control); }
+[data-icon-button="muted"]:hover:not(:disabled) { background: var(--color-bg-control-hover); }
+[data-icon-button="solid"]:hover:not(:disabled) { background: var(--color-bg-muted); }
+
+/* Text controls that fill on hover. VERIFIED targets: Share, Save and Claim
+   all land on rgb(242,242,242); the "Become a host" nav link on
+   rgb(247,247,247). Their resting radius and padding are unchanged — those
+   were VERIFIED in Phase 3 and already produce the reference's pill. */
+.hv-fill,
+.hv-soft { transition: background 0.16s ease; }
+.hv-fill:hover { background: var(--color-bg-control); }
+.hv-soft:hover { background: var(--color-bg-muted); }
+/* Claim is the one .hv-fill control that is already filled at rest
+   (VERIFIED rgb(247,247,247) -> rgb(242,242,242)). Its resting fill has to be
+   declared here for the same specificity reason as the circular control. */
+.hv-fill--from-muted { background: var(--color-bg-muted); }
+
+/* Interactive photo tiles. VERIFIED: hover multiplies the rendered pixels by
+   0.8975 (listing gallery cell, least-squares fit of hover against rest:
+   a = 0.8975, b = 0.10, rmse 0.27 over 36k samples; the Photo Tour rail thumb
+   independently gives 0.903 by mean luminance, and recovers on un-hover).
+   That is a 10% black composite, applied here as an overlay at opacity 0.1,
+   which is exactly `base x 0.9` in sRGB. `filter: brightness(0.9)` is NOT used:
+   it is not defined to operate in the same colour space, so it would not
+   reproduce the measured numbers.
+
+   The overlay is a pseudo-element rather than a black background behind a
+   0.9-opacity image, because the tiles have fractional sizes (the Photo Tour
+   rail thumb is 111.5 x 105.2) and a black background bleeds a 1px antialiased
+   seam at the resting state — VERIFIED as a 2733px regression on the 04
+   baseline. At rest this overlay paints nothing. Each tile's own ancestor
+   already clips to the right shape (the hero grid and the rail thumb both set
+   overflow: hidden with a radius), so the overlay needs no radius of its own. */
+.hv-photo { position: relative; }
+.hv-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+  pointer-events: none;
+}
+.hv-photo:hover::after { opacity: 0.1; }
+
+/* ---------------------------------------------------------------------------
+   Photo Tour hover — VERIFIED (Phase 9).
+
+   Re-measured on the reference with a real pointer plus the same-origin-iframe
+   `getComputedStyle` workaround (the page blanks `window.getComputedStyle`).
+   Phase 5 could only sample pixels, so it recorded the darken and missed the
+   transform entirely. Declared values now read off the reference directly:
+
+     listing hero tile   img  transform none, filter none
+                         ::after  rgba(0, 0, 0, 0.1)          <- already above
+     tour grid tile      img  transition: transform 0.4s cubic-bezier(0.2,0,0,1)
+                              :hover transform: scale(1.04)
+                         ::after  rgba(0, 0, 0, 0.08),
+                                  transition: background 0.2s
+                         button   overflow: hidden; border-radius: 8px
+     tour rail thumb     img  transition: transform 0.25s cubic-bezier(0.2,0,0,1),
+                                          filter 0.2s
+                              :hover transform: scale(1.04)
+                                     filter: brightness(0.94)
+
+   The tile clips the image, so the geometry never moves: only the <img> inside
+   scales, and `transform` is composited, so no layout is invalidated.
+   --------------------------------------------------------------------------- */
+.hv-zoom { overflow: hidden; }
+.hv-zoom img {
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.2, 0, 0, 1);
+}
+.hv-zoom:hover img { transform: scale(1.04); }
+
+/* The tour tile's scrim is 0.08, not the hero's 0.1. */
+.hv-photo--soft::after { transition: opacity 0.2s ease; }
+.hv-photo--soft:hover::after { opacity: 0.08; }
+
+/* The rail thumbnail darkens with a filter instead of a scrim, and its
+   transform runs 0.25s rather than 0.4s. */
+.hv-zoom--rail img {
+  transition: transform 0.25s cubic-bezier(0.2, 0, 0, 1), filter 0.2s ease;
+}
+.hv-zoom--rail:hover img { transform: scale(1.04); filter: brightness(0.94); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hv-zoom img,
+  .hv-zoom--rail img { transition: none; }
+  .hv-zoom:hover img { transform: none; }
+  .hv-zoom--rail:hover img { transform: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   Toast — VERIFIED (Phase 9, computed on the reference).
+     fixed, left 50% / translateX(-50%), bottom 32px, z-index 200
+     background rgb(34,34,34), colour #fff, radius 8px, padding 14px 22px
+     font 14/500/20.02, no shadow
+     hidden: opacity 0, translateY(20px)   visible: opacity 1, translateY(0)
+     transition: opacity 0.2s, transform 0.2s
+     the class flips back 2800ms after the click (MutationObserver timing)
+   --------------------------------------------------------------------------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  z-index: 200;
+  background: var(--color-text-primary);
+  color: var(--color-bg-surface);
+  border-radius: 8px;
+  padding: 14px 22px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20.02px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%) translateY(20px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.toast--visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .toast { transition: none; }
 }

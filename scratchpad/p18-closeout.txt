@@ -1,0 +1,110 @@
+FINAL VERIFICATION + SUBMISSION CLOSEOUT — CONTINUE FROM CURRENT CHECKPOINT
+
+This is the final continuation from the current checkpoint.
+
+DO NOT START OVER.
+DO NOT RE-IMPLEMENT already verified functionality.
+DO NOT stop after inspecting files.
+
+RUN THE PROJECT and actually execute the remaining verification/fix work.
+
+Current state:
+- Dev server is already running at http://localhost:3000
+- TypeScript currently clean
+- The Lightbox closed <img> is confirmed benign and requires no change.
+- MeetYourHost <dl> paddingLeft was corrected from 21px → 20px.
+- ~/Downloads/images has no map asset; the Location map is intentionally the CSS-gradient illustration based on measured reference geometry.
+- Reference tabs are frozen/document.hidden, so do not depend on fresh live-reference interaction. Use the existing committed baselines, measurements, screenshots and documentation as the reference source.
+
+The goal now is:
+1. verify the recent changes,
+2. finish every remaining interaction/visual check,
+3. fix any genuine regressions or remaining obvious mismatches,
+4. run every quality gate,
+5. update documentation and PROMPT_LOG.md,
+6. leave the repository submission-ready.
+
+============================================================
+1. START BY RUNNING THE APPLICATION
+============================================================
+
+Verify:
+
+http://localhost:3000
+
+must return HTTP 200.
+
+If the server is not running, start it.
+
+Keep the project running while doing the browser verification.
+
+Use the established environment:
+- 1440 × 900
+- DPR 1
+- light mode
+
+============================================================
+2. VISUAL CAPTURE — REQUIRED
+============================================================
+
+Re-capture ALL seven established views:
+
+01-listing-top
+02-listing-middle
+03-listing-lower
+04-photo-tour
+05-lightbox-first
+06-lightbox-middle
+07-lightbox-last
+
+Use exactly the established capture configuration.
+
+Before each capture:
+- pointer at (0,0)
+- animations disabled for baseline capture
+- same viewport
+- same DPR
+- no accidental hover state
+- no open modal unless that view requires it
+
+Run BOTH:
+1. normal pixelmatch
+2. low-contrast comparison
+
+Do not change thresholds.
+
+Do not modify baselines merely to improve percentages.
+
+Inspect the largest diff clusters.
+
+Pay particular attention to the changes made in this pass:
+- section-nav active indicator
+- unavailable amenity strikethrough
+- amenity glyph geometry
+- MeetYourHost padding-left 20px
+- anything affected vertically by those changes
+
+If a difference is genuine, FIX IT.
+If it is font substitution, JPEG/WebP noise, or another already documented limitation, leave it documented.
+
+============================================================
+3. ACTIVE SECTION NAVIGATION
+============================================================
+
+Perform a REAL browser scroll test.
+
+Verify:
+Photos
+Amenities
+Reviews
+Location
+
+Requirements:
+- correct active item
+- underline exists
+- underline is exactly positioned
+- underline has correct width/height
+- underline animates when active section changes
+- no flickering
+- no two active sections simultaneously
+- correct state

@@ -1,0 +1,20 @@
+{"name":"header globe","expect":"242,242,242 -> 235,235,235","restMode":"242,242,242","hoverMode":"235,235,235","recovered":true,"ratio":"0.9781","restLum":"232.83","hoverLum":"227.74"}
+{"name":"header menu","expect":"242,242,242 -> 235,235,235","restMode":"242,242,242","hoverMode":"235,235,235","recovered":true,"ratio":"0.9778","restLum":"240.99","hoverLum":"235.63"}
+{"name":"Become a host","expect":"255 -> 247,247,247","restMode":"255,255,255","hoverMode":"247,247,247","recovered":true,"ratio":"0.9714","restLum":"241.46","hoverLum":"234.56"}
+{"name":"Share","expect":"255 -> 242,242,242","restMode":"255,255,255","hoverMode":"242,242,242","recovered":true,"ratio":"0.9513","restLum":"236.53","hoverLum":"225.02"}
+{"name":"Save","expect":"255 -> 242,242,242","restMode":"255,255,255","hoverMode":"242,242,242","recovered":true,"ratio":"0.9507","restLum":"237.82","hoverLum":"226.11"}
+{"name":"hero tile 1","expect":"x0.8975","restMode":"255,255,255","hoverMode":"229,229,229","recovered":true,"ratio":"0.8954","restLum":"154.68","hoverLum":"138.51"}
+{"name":"Show all photos","expect":"no change","restMode":"255,255,255","hoverMode":"255,255,255","recovered":true,"ratio":"1.0000","restLum":"221.35","hoverLum":"221.35"}
+{"name":"Claim","expect":"247 -> 242,242,242","restMode":"247,247,247","hoverMode":"242,242,242","recovered":true,"ratio":"0.9805","restLum":"234.45","hoverLum":"229.87"}
+{"name":"Reserve (card)","expect":"no change","restMode":"255,255,255","hoverMode":"255,255,255","recovered":true,"ratio":"1.0000","restLum":"80.19","hoverLum":"80.19"}
+{"name":"Reserve (sub-nav)","expect":"UNMEASURED on reference","restMode":"255,255,255","hoverMode":"255,255,255","recovered":true,"ratio":"1.0000","restLum":"99.92","hoverLum":"99.92"}
+{"name":"Terms apply","expect":"no change","restMode":"255,255,255","hoverMode":"255,255,255","recovered":true,"ratio":"1.0000","restLum":"204.02","hoverLum":"204.02"}
+{"name":"tour: Back to listing","expect":"transparent -> 242,242,242","restMode":"255,255,255","hoverMode":"242,242,242","recovered":true,"ratio":"0.9602","restLum":"251.77","hoverLum":"241.75"}
+{"name":"tour: Share","expect":"transparent -> 242,242,242","restMode":"255,255,255","hoverMode":"242,242,242","recovered":true,"ratio":"0.9606","restLum":"245.91","hoverLum":"236.23"}
+{"name":"tour: Save","expect":"transparent -> 242,242,242","restMode":"255,255,255","hoverMode":"242,242,242","recovered":true,"ratio":"0.9606","restLum":"246.41","hoverLum":"236.70"}
+{"name":"tour tile","expect":"x0.9","restMode":"226,215,212","hoverMode":"203,193,190","recovered":true,"ratio":"0.8952","restLum":"151.73","hoverLum":"135.83"}
+{"name":"tour rail thumb","expect":"x0.903","restMode":"227,172,104","hoverMode":"203,154,93","recovered":true,"ratio":"0.8950","restLum":"145.65","hoverLum":"130.36"}
+{"name":"lightbox: Show all photos","expect":"255 -> 242 or 247","restMode":"255,255,255","hoverMode":"242,242,242","recovered":true,"ratio":"0.9613","restLum":"238.04","hoverLum":"228.81"}
+{"name":"lightbox: Close","expect":"255 -> 242 or 247","restMode":"255,255,255","hoverMode":"242,242,242","recovered":true,"ratio":"0.9603","restLum":"249.66","hoverLum":"239.75"}
+{"name":"lightbox: Previous photo (disabled)","expect":"no change (disabled)","restMode":"255,255,255","hoverMode":"255,255,255","recovered":true,"ratio":"1.0000","restLum":"253.11","hoverLum":"253.11"}
+{"name":"lightbox: Next photo","expect":"255 -> 242 or 247","restMode":"255,255,255","hoverMode":"247,247,247","recovered":true,"ratio":"0.9765","restLum":"236.93","hoverLum":"231.37"}

@@ -1,0 +1,28 @@
+import { chromium } from "@playwright/test";
+const b = await chromium.launch();
+const p = await b.newPage({ viewport:{width:1440,height:900}, deviceScaleFactor:1 });
+await p.goto("http://localhost:3000/");
+await p.evaluate(()=>document.fonts.ready);
+await p.waitForLoadState("networkidle");
+console.log(await p.evaluate(()=>{
+  const o=[];const R=e=>e.getBoundingClientRect();
+  const h=[...document.querySelectorAll('h2')].find(e=>e.textContent.trim().startsWith('More stays'));
+  const sec=h.closest('section');
+  const sc=sec.querySelector('[data-testid=nearby-scroller]');
+  const cs=[...sc.children];
+  o.push(`sec ${R(sec).width}x${R(sec).height.toFixed(1)} cards=${cs.length} sw=${sc.scrollWidth} cw=${sc.clientWidth} h=${R(sc).height.toFixed(1)}`);
+  const c=cs[0], im=c.querySelector('div'), t=c.querySelector('h3'), m=c.querySelector('h3+div');
+  const g=e=>getComputedStyle(e);
+  o.push(`card ${R(c).width.toFixed(1)}x${R(c).height.toFixed(1)}`);
+  o.push(`img ${R(im).width}x${R(im).height} r=${g(im).borderRadius} fit=${g(c.querySelector('img')).objectFit}`);
+  o.push(`title ${g(t).fontSize}/${g(t).fontWeight}/${g(t).lineHeight} mt=${g(t).marginTop} h=${R(t).height.toFixed(1)}`);
+  o.push(`meta ${g(m).fontSize}/${g(m).lineHeight} mt=${g(m).marginTop} h=${R(m).height.toFixed(1)}`);
+  const st=m.querySelector('svg'); o.push(`star ${R(st).width}x${R(st).height} dy=${(R(st).top-R(m).top).toFixed(1)}`);
+  const hdr=sec.querySelector('div'); const btns=[...sec.querySelectorAll('button')];
+  o.push(`hdr h=${R(hdr).height.toFixed(1)} btns=${btns.length} b0=${R(btns[0]).width}x${R(btns[0]).height} bd=${g(btns[0]).border} op=${g(btns[0]).opacity} op1=${g(btns[1]).opacity}`);
+  o.push(`ind "${hdr.querySelector('span').textContent}" w=${R(hdr.querySelector('span')).width.toFixed(1)}`);
+  o.push(`h2 ${g(h).fontSize}/${g(h).fontWeight}/${g(h).lineHeight}`);
+  cs.forEach((c,i)=>o.push(`[${i}] ${c.querySelector('h3').textContent} | ${c.querySelector('h3+div').innerText.replace(/\s+/g,' ')} | ${c.querySelector('img').getAttribute('src').split('%2F').pop().split('&')[0]}`));
+  return o.join('\n');
+}));
+await b.close();

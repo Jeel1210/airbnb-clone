@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# visual regression output
+/tests/visual/output/
+/playwright-report/
+/test-results/
+
+# serena MCP index cache (tool state, not a deliverable)
+/.serena/

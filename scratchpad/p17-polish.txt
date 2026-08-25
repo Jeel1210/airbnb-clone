@@ -1,0 +1,406 @@
+FINAL PRE-SUBMISSION POLISH — TREAT THIS AS THE LAST DEVELOPMENT PROMPT
+
+We are very close to submission. Treat this as the FINAL implementation and verification pass.
+
+Do NOT start a new architecture, do NOT add unnecessary dependencies, do NOT redesign working components, and do NOT make speculative changes.
+
+The goal is to fix the remaining visible/behavioural mismatches against the reference and then leave the repository in a submission-ready state.
+
+IMPORTANT:
+Run the project during this task. Start/verify the Next.js application at http://localhost:3000 and inspect the actual rendered UI at 1440×900. Do not rely only on source code.
+
+==================================================
+1. SECTION / SUB-NAV ACTIVE INDICATOR
+==================================================
+
+The reference has an active underline/indicator below the currently selected section in the sticky sub-navigation.
+
+Examples:
+Photos
+Amenities
+Reviews
+Location
+
+When the user is viewing/scrolled to a section:
+- the corresponding navigation item must become active
+- the underline must appear in the correct position
+- switching sections must move the underline
+- the transition/animation should match the reference
+- scrolling through the page must update the active section correctly
+- no flickering or incorrect active states
+- preserve the already verified 627/628px sticky sub-nav threshold behaviour
+
+Pay particular attention to:
+- Photos
+- Amenities
+- Reviews
+- Location
+
+Use the existing measured/reference values wherever already documented. Do not invent new dimensions if measurements already exist.
+
+==================================================
+2. AMENITIES — STRIKETHROUGH STATE
+==================================================
+
+In "What this place offers", the reference has unavailable amenities shown with:
+- grey icon
+- grey text
+- strikethrough
+
+At minimum, verify:
+- Carbon monoxide alarm
+- Smoke alarm
+
+Both must match the reference exactly in:
+- icon
+- colour
+- text
+- strikethrough
+- spacing
+- typography
+
+Audit ALL visible amenities against the reference and fix any other amenity whose availability/strikethrough state is wrong.
+
+Do not simply apply strikethrough to everything. Match the reference state item-by-item.
+
+Also verify the "Show all 50 amenities" button:
+- dimensions
+- border
+- radius
+- typography
+- hover state
+- click behaviour
+- modal opening
+- modal contents
+- close behaviour
+
+The full amenities modal must remain functional.
+
+==================================================
+3. GLOBAL SCALE / SIZING AUDIT
+==================================================
+
+The current clone feels noticeably larger than the reference in several places.
+
+This is important, but DO NOT globally apply transform: scale() or blindly reduce the root font-size.
+
+Instead inspect the actual computed geometry against the reference.
+
+Audit:
+- section headings
+- body text
+- navigation text
+- amenity text
+- buttons
+- cards
+- avatars
+- icons
+- vertical spacing
+- horizontal spacing
+- section gaps
+- reservation/calendar area
+- Meet Your Host
+- More Stays Nearby
+- Reviews
+- Location
+- Photo Tour
+- Lightbox
+
+Determine whether the perceived size mismatch comes from:
+- font-size
+- line-height
+- font weight
+- padding
+- margins
+- icon dimensions
+- card dimensions
+- section spacing
+
+Where the reference measurements already exist, use those exact values.
+
+DO NOT change a verified dimension merely because it visually feels large.
+
+Make only measured/corroborated corrections.
+
+==================================================
+4. IMAGE / AVATAR / ICON FINAL AUDIT
+==================================================
+
+Perform one final audit of all visible imagery and symbols.
+
+Especially verify:
+- Mirashya Homes host/avatar image
+- review avatars
+- co-host avatars
+- More Stays Nearby images
+- hero images
+- promotional thumbnail
+- logo/wordmark
+- search illustration/emoji
+- amenity icons
+- ratings icons
+- navigation icons
+- share/save icons
+- calendar icons
+- host-detail icons
+
+Where matching extracted reference assets exist in:
+~/Downloads/images
+
+use the correct reference asset rather than approximating it.
+
+Do NOT use stock/generated substitutes when a reference asset exists.
+
+For icons/symbols:
+- use the already established reference-matched icon implementations
+- do not replace correct icons with generic Lucide/Unicode substitutes
+- preserve the icon audit rules already established in the project
+
+==================================================
+5. PHOTO HOVER ZOOM
+==================================================
+
+Verify the Photo Tour / photo-grid hover behaviour against the reference.
+
+When hovering a photo in the Photo Tour:
+- the image should subtly zoom in
+- animation should have the same approximate timing/easing as the reference
+- the tile itself must not change dimensions
+- no seam or overflow should appear
+- image must remain clipped inside its tile
+- on mouse leave it must smoothly return to the resting state
+
+Use the already measured hover behaviour if documented.
+
+Test with a REAL Playwright mouse/pointer, not just CSS inspection.
+
+Also verify other previously implemented hover states have not regressed.
+
+==================================================
+6. UI DETAILS
+==================================================
+
+Final audit of:
+- Save button
+- Share button
+- Save/Share toast/confirmation behaviour
+- Show more / Show less
+- Calendar
+- Previous/next month controls
+- reservation card
+- Meet Your Host
+- More Stays Nearby
+- horizontal carousel/scroll controls
+- disabled states
+- hover states
+- focus states
+- Lightbox
+- Photo Tour
+- Escape hierarchy
+- keyboard navigation
+
+Anything already verified and matching the reference should NOT be rewritten.
+
+==================================================
+7. MEET YOUR HOST
+==================================================
+
+Do one final comparison against the reference.
+
+Verify that all reference-visible content is present:
+- Mirashya Homes
+- avatar/logo
+- 1,463 reviews
+- 4.68 rating
+- 2 years hosting
+- Born in the 80s
+- school information
+- all visible co-hosts
+- correct co-host avatars/images
+- Host details
+- response rate
+- response time
+- Message host button
+- payment protection notice
+- corresponding icons
+
+Make the card geometry and typography match the reference as closely as possible using existing measurements.
+
+==================================================
+8. MORE STAYS NEARBY
+==================================================
+
+Final audit of every visible card.
+
+Verify:
+- correct reference image mapping
+- exact card dimensions
+- image dimensions/radius
+- titles
+- ratings
+- prices
+- metadata
+- arrows
+- 1 / 2 indicator
+- horizontal scrolling
+- previous/next controls
+- disabled state
+- hover state
+
+Do NOT introduce a heart icon if the reference does not have one.
+
+Use the extracted reference images where available.
+
+==================================================
+9. LOCATION
+==================================================
+
+Verify the Location section against the supplied reference.
+
+The map/illustration must be present and visually match the reference as closely as possible:
+- Candolim, Goa, India
+- map dimensions
+- grid
+- water/land shapes
+- location marker
+- search control
+- zoom controls
+- rounded corners
+- explanatory text
+- neighbourhood highlights
+- Show more behaviour
+
+Do not use an unrelated map screenshot or arbitrary third-party map.
+
+If an exact reference asset exists locally, use it.
+
+==================================================
+10. VISUAL QA
+==================================================
+
+After changes:
+
+1. Run the application.
+2. Capture all seven established views:
+   01-listing-top
+   02-listing-middle
+   03-listing-lower
+   04-photo-tour
+   05-lightbox-first
+   06-lightbox-middle
+   07-lightbox-last
+
+Use the established environment:
+- 1440×900
+- DPR 1
+- light mode
+- animations disabled for baseline capture
+- pointer parked at (0,0)
+
+Run BOTH:
+- normal pixelmatch
+- low-contrast comparison
+
+Do not loosen comparison thresholds to make results look better.
+
+Inspect the largest diff clusters manually and fix only genuine implementation mismatches.
+
+Remember:
+font substitution (Manrope vs proprietary Cereal), JPEG/WebP re-encoding and other documented baseline limitations are NOT reasons to distort layout.
+
+==================================================
+11. INTERACTION REGRESSION
+==================================================
+
+Run the complete interaction suite.
+
+Verify:
+- all 43 photos reachable
+- no broken images
+- Photo Tour
+- Lightbox
+- keyboard navigation
+- focus trapping
+- focus restoration
+- Escape hierarchy
+- scroll locking
+- hover behaviour
+- sub-nav threshold
+- Show more/less
+- amenities modal
+- calendar
+- More Stays Nearby scrolling
+- Save/Share toast
+
+Use real mouse input wherever hover behaviour is being verified.
+
+==================================================
+12. QUALITY GATES
+==================================================
+
+Run LAST:
+
+npm run typecheck
+npm run lint
+npm run build
+npm run test:interaction
+
+All must pass.
+
+If lint has warnings, distinguish application warnings from scratchpad/measurement tooling. Do not hide genuine application warnings.
+
+==================================================
+13. PROMPT LOG
+==================================================
+
+Append THIS ENTIRE PROMPT VERBATIM to PROMPT_LOG.md as the next prompt number.
+
+Do not reconstruct or summarize it.
+
+Include the existing required metadata format:
+- Date
+- Purpose
+- Agents / skills invoked
+- Files changed
+- Outcome / verification
+
+==================================================
+14. DOCUMENTATION
+==================================================
+
+Update only documentation that is necessary because of actual changes made in this final pass.
+
+Do not create speculative documentation.
+
+Make sure docs/reference-notes.md and relevant measurement/verification documents do not claim something is unresolved if this pass actually resolves it.
+
+==================================================
+15. FINAL REPORT
+==================================================
+
+At the end, provide a concise FINAL PRE-SUBMISSION REPORT containing:
+
+1. Runtime status and localhost URL
+2. Every UI/behaviour issue fixed
+3. Image/avatar/icon corrections
+4. Section active-indicator result
+5. Amenities strikethrough result
+6. Global sizing audit result
+7. Photo hover zoom result
+8. Meet Your Host result
+9. More Stays Nearby result
+10. Location result
+11. Visual diff results for all 7 views
+12. Interaction test result
+13. Typecheck/lint/build result
+14. Files changed
+15. Remaining issues, if any
+
+IMPORTANT FINAL RULE:
+
+If something cannot be made exact because the required reference asset or measurement is genuinely unavailable, DO NOT invent a replacement and DO NOT pretend it matches.
+
+Explicitly report it as a remaining limitation.
+
+Do not start another phase after this.
+This is intended to be the final development pass before submission.

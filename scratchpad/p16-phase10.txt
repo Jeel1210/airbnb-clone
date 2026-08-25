@@ -1,0 +1,480 @@
+PHASE 10 — FINAL STRUCTURAL VISUAL QA + REMAINING FIXES
+
+We are NOT ready for the final report yet.
+
+The latest checkpoint shows:
+
+- MenuIcon is fixed and matches reference exactly.
+- Prompt 15 is logged and byte-verified.
+- tsc clean
+- lint clean
+- build succeeds
+- test:interaction 45 passed
+- localhost:3000 returns 200
+- Visual:
+  01 = 2.315%
+  02 = 5.054%  <-- PRIORITY
+  03 = 4.650%
+  04 = 1.305%
+  05–07 = WARN
+
+The 02-listing-middle visual diff is now the biggest unresolved issue.
+
+IMPORTANT:
+First RUN the current project and inspect http://localhost:3000 before changing anything.
+
+Do NOT write the final report yet.
+Do NOT declare the project complete.
+Do NOT lower thresholds or hide visual differences.
+
+==================================================
+1. INVESTIGATE 02-LISTING-MIDDLE FIRST
+==================================================
+
+The current diff is:
+
+02-listing-middle = 5.054%
+
+Largest clusters:
+
+- ~33,758 px at [160,64,1136,576]
+- ~9,114 px at [160,176,320,160]
+
+This is too large and too structured to dismiss as font antialiasing.
+
+Crop and inspect these exact regions from BOTH:
+- reference baseline
+- current clone
+
+Determine exactly what is different.
+
+The region appears to involve structural content such as:
+- Where you'll sleep
+- amenities / "What this place offers"
+- surrounding section layout
+- possibly reservation/sidebar interaction
+
+Do NOT guess.
+
+For every major mismatch write internally:
+
+REFERENCE:
+CURRENT:
+CAUSE:
+FIX:
+
+Then fix the actual cause.
+
+==================================================
+2. DO NOT DAMAGE EXISTING MATCHES
+==================================================
+
+Before modifying shared layout/tokens, verify that the change will not break:
+
+- header
+- hero gallery
+- title row
+- reservation card
+- Reviews
+- Photo Tour
+- Lightbox
+- sub-navigation
+- hover states
+- accessibility
+- scroll locking
+
+Prefer local fixes when the mismatch is local.
+
+==================================================
+3. AUDIT ALL LOWER-PAGE SECTIONS
+==================================================
+
+While investigating 02/03, systematically compare:
+
+- Where you'll sleep
+- What this place offers
+- reservation/calendar area
+- Reviews
+- Where you'll be
+- Meet your host
+- More stays nearby
+- Things to know
+
+Check:
+
+- section positions
+- widths
+- heights
+- margins
+- padding
+- dividers
+- typography
+- icons
+- images
+- card dimensions
+- content completeness
+
+If a section is structurally different, fix it rather than documenting it as a limitation.
+
+==================================================
+4. MORE STAYS NEARBY — FINAL AUDIT
+==================================================
+
+This has previously been identified as problematic.
+
+Verify every card against the reference:
+
+- exact image
+- exact image crop
+- card width
+- image height
+- border radius
+- title
+- location
+- rating
+- price
+- metadata
+- heart icon
+- carousel arrows
+- horizontal movement
+- disabled/boundary state
+
+Use the correct extracted assets from:
+
+~/Downloads/images
+
+If there are multiple visually similar assets, inspect them and map them using the reference.
+
+Do NOT use arbitrary existing gallery images.
+
+==================================================
+5. MEET YOUR HOST — FINAL AUDIT
+==================================================
+
+Verify the COMPLETE section.
+
+Reference includes visible content such as:
+
+- Mirashya Homes host card
+- correct host logo/avatar
+- reviews
+- rating
+- years hosting
+- host label
+- host information rows
+- Co-Hosts
+- correct co-host avatars
+- correct names
+- Host details
+- response rate
+- response time
+- Message host
+- payment/security notice
+- shield icon
+
+Make sure nothing visible in the reference is missing from the clone.
+
+Use exact extracted assets wherever possible.
+
+==================================================
+6. GLOBAL IMAGE/AVATAR AUDIT
+==================================================
+
+Search:
+
+~/Downloads/images
+
+and compare against all currently used assets.
+
+Audit:
+
+- review avatars
+- host avatar/logo
+- co-host avatars
+- More Stays Nearby photos
+- listing recommendation photos
+- any promotional thumbnails
+- location illustration assets
+
+If the correct asset exists locally, use it.
+
+No knowingly incorrect image should remain.
+
+If an asset cannot be confidently identified, stop and ask me instead of silently choosing a random one.
+
+==================================================
+7. GLOBAL ICON/SYMBOL AUDIT
+==================================================
+
+The MenuIcon is now correct, but do a final audit of ALL icons.
+
+Check:
+
+- header
+- logo/brand area
+- search
+- Share
+- Save
+- navigation
+- gallery
+- rating
+- Reviews
+- amenities
+- amenities modal
+- calendar
+- map
+- host section
+- More Stays Nearby
+- Photo Tour
+- Lightbox
+- arrows
+- toast
+
+For every obvious mismatch:
+
+REFERENCE → CURRENT → FIX
+
+Check:
+- stroke
+- size
+- proportions
+- alignment
+- optical centering
+- colour
+- disabled state
+- hover state
+
+Do not replace already-correct icons.
+
+==================================================
+8. PHOTO TOUR HOVER ZOOM
+==================================================
+
+Verify with a REAL Playwright mouse:
+
+hover photo
+→ image visibly scales slightly
+→ container does not move
+→ overflow remains hidden
+→ animation is smooth
+→ mouseleave restores original scale
+
+Make sure this is actually visible and not just implemented in CSS but overridden by another rule.
+
+Test several Photo Tour tiles.
+
+==================================================
+9. SAVE / SHARE TOAST + CLICK ANIMATION
+==================================================
+
+Verify the actual current implementation.
+
+Save:
+- click
+- state change
+- animation
+- toast/feedback
+- correct position
+- correct duration
+- correct dismissal
+
+Share:
+- click
+- animation
+- feedback/toast/share UI
+- correct dismissal
+
+Compare against reference.
+
+==================================================
+10. SHOW MORE / SHOW LESS
+==================================================
+
+Test:
+
+- Where you'll be
+- description
+
+Click Show more.
+
+Verify:
+- content expands
+- correct text appears
+- following content moves correctly
+- animation matches reference
+
+Click Show less.
+
+Verify:
+- collapses
+- correct final position
+- no layout corruption
+
+==================================================
+11. SHOW ALL 50 AMENITIES
+==================================================
+
+Verify:
+
+Click "Show all 50 amenities"
+
+→ modal opens
+→ all categories/content present
+→ correct icons
+→ unavailable amenities are struck through
+→ separators
+→ scroll
+→ close
+→ Escape
+→ focus restoration
+→ scroll lock
+
+Also verify the BUTTON itself matches the reference.
+
+==================================================
+12. CALENDAR
+==================================================
+
+Verify the reservation/calendar section exists and matches:
+
+- "5 nights in Candolim"
+- date range
+- October 2026
+- November 2026
+- weekday labels
+- selected dates
+- disabled dates
+- arrows
+- typography
+- spacing
+
+Test month navigation.
+
+==================================================
+13. FONT AUDIT
+==================================================
+
+Search the entire src tree for accidental font overrides.
+
+There must not be a mixture of:
+- Manrope
+- Geist
+- system UI
+- random local font declarations
+
+unless explicitly required by the design.
+
+Preserve the documented Cereal → Manrope decision.
+
+Do NOT distort spacing merely to compensate for font metric differences.
+
+==================================================
+14. VISUAL CAPTURES
+==================================================
+
+After fixes, run the full visual suite again:
+
+01
+02
+03
+04
+05
+06
+07
+
+Use:
+
+1440×900
+DPR 1
+light mode
+animations disabled
+pointer parked at (0,0)
+
+Run BOTH:
+- normal pixelmatch
+- low-contrast comparison
+
+Inspect the largest clusters.
+
+Do not merely report the percentages.
+
+==================================================
+15. QUALITY GATES
+==================================================
+
+Run at the END:
+
+npm run typecheck
+npm run lint
+npm run build
+npm run test:interaction
+
+Everything must pass.
+
+If lint has scratchpad-only warnings, do not hide application warnings.
+
+==================================================
+16. RUNNING PROJECT
+==================================================
+
+After all work:
+
+- ensure http://localhost:3000 is running
+- verify HTTP 200
+- open the current application
+- manually inspect the major sections
+- verify no runtime errors
+- verify images are loading
+
+LEAVE THE DEV SERVER RUNNING.
+
+==================================================
+17. ONLY THEN DECIDE WHETHER FINAL REPORT IS READY
+==================================================
+
+If 02/03 still have large structural differences, continue fixing them.
+
+Do NOT call them "accepted font differences" unless the actual diff inspection proves they are typography-only.
+
+The current 5.054% 02 diff MUST be investigated before final submission.
+
+If you find missing reference information that cannot be determined from:
+- the live reference
+- existing baselines
+- existing documentation
+- ~/Downloads/images
+
+then ASK ME specifically for the missing information.
+
+Do not invent.
+
+==================================================
+18. FINAL OUTPUT
+==================================================
+
+Only after all fixes and verification, report:
+
+1. Structural fixes
+2. More Stays Nearby fixes
+3. Meet Your Host fixes
+4. Image/asset mapping
+5. Icon/symbol fixes
+6. Photo Tour hover result
+7. Save/Share animation + toast result
+8. Show more/less result
+9. Amenities modal result
+10. Calendar result
+11. Font audit
+12. Final visual diff numbers
+13. Typecheck/lint/build/interaction results
+14. Remaining issues, if any
+
+Do NOT write the final submission report until the 02-listing-middle 5.054% structural mismatch has been investigated.
+
+START NOW:
+1. Run the project.
+2. Inspect localhost:3000.
+3. Crop/inspect the 02-listing-middle diff clusters.
+4. Fix the real structural mismatches.
+5. Then perform the remaining audits.
+6. Leave localhost:3000 running.

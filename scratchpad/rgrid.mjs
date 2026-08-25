@@ -1,0 +1,23 @@
+import { chromium } from "@playwright/test";
+const b = await chromium.launch();
+const p = await b.newPage({ viewport:{width:1440,height:900}, deviceScaleFactor:1 });
+await p.goto("http://localhost:3000/");
+await p.evaluate(()=>document.fonts.ready);
+await p.waitForLoadState("networkidle");
+console.log(await p.evaluate(()=>{
+  const o=[]; const Y=e=>e.getBoundingClientRect().top+window.scrollY;
+  const sec=document.querySelector('#reviews');
+  const grid=[...sec.querySelectorAll(':scope > div')].find(d=>getComputedStyle(d).display==='grid');
+  o.push(`GRID doc=${Y(grid).toFixed(1)} h=${grid.getBoundingClientRect().height.toFixed(1)}`);
+  const c1=grid.children[0];
+  o.push(`COL1 doc=${Y(c1).toFixed(1)} h=${c1.getBoundingClientRect().height.toFixed(1)}`);
+  [...c1.children].forEach((e,i)=>{const r=e.getBoundingClientRect();o.push(` [${i}] doc=${Y(e).toFixed(2)} h=${r.height.toFixed(2)}`)});
+  const bar=c1.children[1].children[1];
+  o.push(`BAR doc=${Y(bar).toFixed(2)} h=${bar.getBoundingClientRect().height} x=${bar.getBoundingClientRect().left.toFixed(1)} w=${bar.getBoundingClientRect().width.toFixed(2)}`);
+  const c2=grid.children[1];
+  o.push(`COL2 doc=${Y(c2).toFixed(1)} h=${c2.getBoundingClientRect().height.toFixed(1)}`);
+  [...c2.children].forEach((e,i)=>{const r=e.getBoundingClientRect();o.push(` [${i}] doc=${Y(e).toFixed(2)} ${r.width.toFixed(1)}x${r.height.toFixed(2)}`)});
+  for (const s of ['#reviews']) o.push(`${s} doc=${Y(document.querySelector(s)).toFixed(1)}`);
+  return o.join("\n");
+}));
+await b.close();
